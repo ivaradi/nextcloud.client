@@ -5,6 +5,8 @@
 
 #include "networkinformation.h"
 
+#include "common/qtcompat.h"
+
 #include <QLoggingCategory>
 
 namespace OCC::NetworkInformation
@@ -15,7 +17,7 @@ Q_LOGGING_CATEGORY(lcNetworkInformation, "nextcloud.gui.networkinformation", QtI
 QNetworkInformation *loadBackend()
 {
     // Fails when a different backend is already loaded; instance() returns that one then.
-    QNetworkInformation::loadDefaultBackend();
+    QNetworkInformationLoadDefaultBackend();
 
     const auto networkInformation = QNetworkInformation::instance();
     if (!networkInformation) {
@@ -24,7 +26,7 @@ QNetworkInformation *loadBackend()
     }
 
     qCInfo(lcNetworkInformation) << "Using network information backend" << networkInformation->backendName() << "with features"
-                                 << networkInformation->supportedFeatures();
+                                 << QNetworkInformationSupportedFeatures(networkInformation);
     return networkInformation;
 }
 
