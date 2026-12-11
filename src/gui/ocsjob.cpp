@@ -7,6 +7,7 @@
 #include "ocsjob.h"
 #include "networkjobs.h"
 #include "account.h"
+#include "common/qtcompat.h"
 #include "httplogger.h"
 
 #include <QBuffer>

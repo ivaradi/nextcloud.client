@@ -9,6 +9,8 @@
 #include <QLoggingCategory>
 #include <QBuffer>
 
+#include "common/qtcompat.h"
+
 using namespace Qt::StringLiterals;
 
 namespace

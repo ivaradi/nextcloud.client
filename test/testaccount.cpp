@@ -13,6 +13,7 @@
 #include <QtTest>
 #include <qglobal.h>
 
+#include "common/qtcompat.h"
 #include "account.h"
 #include "accountstate.h"
 #include "httplogger.h"
