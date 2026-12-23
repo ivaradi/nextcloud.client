@@ -9,6 +9,7 @@
 
 #include "conflictsolver.h"
 
+#include "common/qtcompat.h"
 #include "account.h"
 #include "accountmanager.h"
 #include "accountstate.h"

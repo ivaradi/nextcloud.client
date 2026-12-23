@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
+#include "common/qtcompat.h"
 #include "common/syncjournaldb.h"
 #include "config.h"
 
@@ -1016,7 +1017,7 @@ void Folder::removeFromSettings(AccountState *accountState, const QString &alias
     auto settings = accountState->settings();
     const auto key = FolderMan::escapeAlias(alias);
     for (const auto group : {"Folders", "Multifolders", "FoldersWithPlaceholders"}) {
-        settings->beginGroup(QLatin1StringView(group));
+        settings->beginGroup(QLatin1StringOrView(group));
         settings->remove(key);
         settings->endGroup();
     }
