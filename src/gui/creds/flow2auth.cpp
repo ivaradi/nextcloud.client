@@ -12,6 +12,7 @@
 #include "guiutility.h"
 #include "networkjobs.h"
 #include "theme.h"
+#include "common/qtcompat.h"
 
 #include <QDesktopServices>
 #include <QApplication>

@@ -11,6 +11,8 @@
 #include "ignorelisteditor.h"
 #include "ui_ignorelisteditor.h"
 
+#include "common/qtcompat.h"
+
 #include <QFile>
 #include <QDir>
 #include <QListWidget>

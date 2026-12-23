@@ -10,6 +10,7 @@
 #include "owncloudpropagator.h"
 #include "clientsideencryption.h"
 #include "common/checksums.h"
+#include "common/qtcompat.h"
 
 #include "creds/abstractcredentials.h"
 #include "creds/httpcredentials.h"
@@ -812,7 +813,10 @@ bool PropfindJob::finished()
     const auto http_result_code = reply()->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
 
     if (http_result_code == 207) {
-        if (const auto res = _response.setContent(reply(), QDomDocument::ParseOption::UseNamespaceProcessing); !res) {
+        // Parse DAV response
+        auto domDocument = QDomDocument();
+
+        if (const auto res = QDomDocumentSetContentsUseNamespaceProcessing(domDocument, reply()); !res) {
             qCWarning(lcPropfindJob) << "XML parser error: " << res.errorMessage << res.errorLine << res.errorColumn;
             Q_EMIT finishedWithError(reply());
 
