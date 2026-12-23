@@ -8,6 +8,7 @@
 #include "account.h"
 #include "sharingconstants.h"
 #include "theme.h"
+#include "common/qtcompat.h"
 
 #include <algorithm>
 

@@ -36,6 +36,8 @@
 #include "ignorelisteditor.h"
 #include "ignorelisttablewidget.h"
 
+#include "common/qtcompat.h"
+
 using namespace OCC;
 using namespace Qt::StringLiterals;
 

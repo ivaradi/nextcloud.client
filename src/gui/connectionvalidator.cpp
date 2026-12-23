@@ -21,6 +21,7 @@
 #include "localnetworkpermission.h"
 #include <creds/abstractcredentials.h>
 #include "systray.h"
+#include "common/qtcompat.h"
 
 namespace OCC {
 
