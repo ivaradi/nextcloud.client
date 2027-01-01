@@ -3,6 +3,8 @@
 
 #include "assistantimageprovider.h"
 
+#include "common/qtcompat.h"
+
 #include <QMutexLocker>
 #include <QUuid>
 

@@ -21,6 +21,7 @@
 
 #include "common/utility.h"
 #include "common/filesystembase.h"
+#include "common/qtcompat.h"
 #include "../version.h"
 
 #include <QString>
@@ -316,7 +317,7 @@ void ExcludedFiles::loadExcludeFilePatterns(const QString &basePath, QFile &file
             continue;
         }
         const auto patternStr = QString::fromUtf8(line);
-        if (QStringView{patternStr}.trimmed() == QLatin1StringView("*")) {
+        if (QStringView{patternStr}.trimmed() == QLatin1StringOrView("*")) {
             continue;
         }
         csync_exclude_expand_escapes(line);
@@ -489,7 +490,7 @@ CSYNC_EXCLUDE_TYPE ExcludedFiles::traversalPatternMatch(const QString &path, Ite
             if (pattern == patterns.cend()) {
                 continue;
             }
-            const auto result = pattern->matchView(subject);
+            const auto result = matchRegularExpression(*pattern, subject);
             if (!result.hasMatch()) {
                 continue;
             }

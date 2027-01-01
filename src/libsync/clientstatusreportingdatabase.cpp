@@ -5,6 +5,7 @@
 #include "clientstatusreportingdatabase.h"
 
 #include "account.h"
+#include "common/qtcompat.h"
 #include <configfile.h>
 
 #include <QJsonDocument>

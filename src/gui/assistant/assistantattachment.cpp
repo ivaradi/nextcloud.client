@@ -8,6 +8,8 @@
 #include "common/utility.h"
 #include "networkjobs.h"
 
+#include "common/qtcompat.h"
+
 #include <QBuffer>
 #include <QImage>
 #include <QImageReader>

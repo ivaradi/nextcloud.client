@@ -7,6 +7,7 @@
 #include "theme.h"
 #include "configfile.h"
 #include "common/utility.h"
+#include "common/qtcompat.h"
 #include "accessmanager.h"
 
 #include "updater/ocupdater.h"

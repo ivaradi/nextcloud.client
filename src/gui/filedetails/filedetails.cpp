@@ -6,6 +6,7 @@
 #include <QDateTime>
 
 #include "accountstate.h"
+#include "common/qtcompat.h"
 #include "filedetails.h"
 #include "folderman.h"
 #include "syncengine.h"

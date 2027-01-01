@@ -8,6 +8,7 @@
 #include "account.h"
 #include "accountstate.h"
 #include "activitylistmodel.h"
+#include "common/qtcompat.h"
 #include "folderman.h"
 #include "progressdispatcher.h"
 #include "syncengine.h"
@@ -109,7 +110,7 @@ void SyncConflictTracker::updateReport()
     }
     auto serverErrorsResolvedAt = std::numeric_limits<quint64>::max();
     const auto &folders = FolderMan::instance()->map();
-    for (const auto &[alias, state] : std::as_const(_folders).asKeyValueRange()) {
+    for (const auto &[alias, state] : asKeyValueRange(_folders)) {
         const auto *folder = folders.value(alias);
         if (!state.inventoryKnown || !folder || folder->syncEngine().isSyncRunning()) {
             return;

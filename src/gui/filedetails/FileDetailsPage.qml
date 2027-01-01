@@ -160,9 +160,17 @@ Page {
                         }
 
                         ToolTip {
-                            popupType: Qt.platform.os === "windows" ? Popup.Item : Popup.Native
+                            id: fileTagToolTip
+
                             visible: hoverHandler.hovered
                             text: tagRepeater.fileTagModel?.overflowTagsString ?? ""
+
+                            Binding {
+                                target: fileTagToolTip
+                                property: "popupType"
+                                value: Qt.platform.os === "windows" ? Popup.Item : Popup.Native
+                                when: fileTagToolTip.hasOwnProperty("popupType")
+                            }
                         }
                     }
                 }

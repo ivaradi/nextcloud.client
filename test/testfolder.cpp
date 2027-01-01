@@ -17,6 +17,7 @@
 
 #include "accountstate.h"
 #include "common/vfs.h"
+#include "common/qtcompat.h"
 #include "csync/csync_exclude.h"
 #include "folder.h"
 

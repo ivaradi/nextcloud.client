@@ -11,6 +11,7 @@
 #include "networkjobs.h"
 #include "ocsjob.h"
 #include <theme.h>
+#include "common/qtcompat.h"
 
 #include <QTimer>
 #include <QJsonDocument>

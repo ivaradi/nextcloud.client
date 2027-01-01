@@ -18,6 +18,8 @@
 #include <QUrlQuery>
 #include <utility>
 
+#include "common/qtcompat.h"
+
 #include "accountmanager.h"
 #include "common/utility.h"
 

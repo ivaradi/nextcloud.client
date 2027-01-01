@@ -11,6 +11,8 @@
 #include "assistantimageprovider.h"
 #include "theme.h"
 
+#include "common/qtcompat.h"
+
 #include <QLoggingCategory>
 #include <QQmlComponent>
 #include <QQmlEngine>

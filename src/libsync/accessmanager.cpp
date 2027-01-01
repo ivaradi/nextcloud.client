@@ -18,6 +18,7 @@
 #include "cookiejar.h"
 #include "accessmanager.h"
 #include "common/utility.h"
+#include "common/qtcompat.h"
 #include "httplogger.h"
 
 namespace OCC {
@@ -122,7 +123,7 @@ QNetworkReply *AccessManager::createRequest(QNetworkAccessManager::Operation op,
 
     const auto reply = QNetworkAccessManager::createRequest(op, newRequest, outgoingData);
     HttpLogger::logRequest(reply, op, outgoingData);
-    QObject::connect(reply, &QNetworkReply::requestSent, reply, [reply, requestId, metadataOnly] {
+    QObject::connect(reply, QNetworkReplyRequestSent, reply, [reply, requestId, metadataOnly] {
         if (metadataOnly) {
             qCInfo(lcAccessManager) << "Request has been sent with X-Request-ID" << requestId;
             return;

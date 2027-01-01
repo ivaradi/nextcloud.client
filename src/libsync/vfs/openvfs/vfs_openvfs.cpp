@@ -8,6 +8,7 @@
 
 #include "account.h"
 #include "common/path.h"
+#include "common/qtcompat.h"
 #include "common/syncjournaldb.h"
 #include "filesystem.h"
 #include "hydrationjob.h"

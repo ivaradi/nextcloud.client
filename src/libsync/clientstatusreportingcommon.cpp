@@ -7,6 +7,8 @@
 #include "account.h"
 #include "clientstatusreportingrecord.h"
 
+#include "common/qtcompat.h"
+
 #include <QLoggingCategory>
 
 #include <algorithm>
@@ -129,7 +131,7 @@ static bool mergeRecords(QVariantMap &report, const QVector<ClientStatusReportin
         total[u"oldest"_s] = record._lastOccurence;
     }
     report[statusReportCategoryProblems] = problems;
-    for (const auto &[category, total] : totals.asKeyValueRange()) {
+    for (const auto &[category, total] : asKeyValueRange(totals)) {
         report[category] = total;
     }
     return hasNonConflictEvents;
